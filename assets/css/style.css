@@ -1,11 +1,11 @@
 /* 코드용 고정폭 폰트: 영문·기호(JetBrains Mono)는 0.6em, 한글(나눔고딕코딩, 1.2배)은 1.2em
    → 한글 한 글자 = 영문 두 칸이라 코드 블록 안의 그림(박스·화살표)이 정확히 맞아요. */
 @font-face {
-  font-family: "NoteMono"; src: url("../fonts/NoteMono.woff2") format("woff2");
+  font-family: "NoteMono"; src: url("../fonts/NoteMono.woff2?v=2") format("woff2");
   font-weight: 100 900; font-display: swap;
 }
 @font-face {
-  font-family: "NoteMonoKR"; src: url("../fonts/NoteMonoKR.woff2") format("woff2");
+  font-family: "NoteMonoKR"; src: url("../fonts/NoteMonoKR.woff2?v=2") format("woff2");
   font-weight: 100 900; font-display: swap;
   unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3;
 }

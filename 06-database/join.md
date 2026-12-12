@@ -1,13 +1,13 @@
 ---
 title: JOIN
-description: 여러 테이블을 연결해서 조회하는 JOIN의 종류(INNER, LEFT, RIGHT, FULL, CROSS, SELF)를 그림과 예제로 비교하고, N+1 문제까지 정리해요.
+description: 여러 테이블을 연결해서 조회하는 JOIN의 종류(INNER, LEFT, RIGHT, FULL, CROSS, SELF)를 그림과 예제로 비교하고, N+1 문제까지 정리한다.
 updated: 2026-12-12
 tags: [cs, 데이터베이스, sql]
 ---
 
 ## 무엇인가?
 
-관계형 DB는 데이터를 여러 테이블에 **나눠 저장**해요(→ [정규화](../normalization/)). **JOIN**은 나눠진 테이블을 **키로 다시 이어 붙여** 한 번에 조회해요.
+관계형 DB는 데이터를 여러 테이블에 나눠 저장한다(→ [정규화](../normalization/)). JOIN은 나눠진 테이블을 키로 다시 이어 붙여 한 번에 조회한다.
 
 ## 예제 데이터
 
@@ -73,15 +73,15 @@ FULL     ((██(█)██))          양쪽 전부 (맞지 않으면 NULL)
 
 | JOIN | 결과 |
 |---|---|
-| **INNER** | 양쪽에 **매칭되는 행만** |
-| **LEFT (OUTER)** | **왼쪽 전부** + 매칭되는 오른쪽 (없으면 NULL) |
+| **INNER** | 양쪽에 매칭되는 행만 |
+| **LEFT (OUTER)** | 왼쪽 전부 + 매칭되는 오른쪽 (없으면 NULL) |
 | RIGHT (OUTER) | 오른쪽 전부 + 매칭되는 왼쪽 (LEFT로 순서를 바꿔 쓰는 경우가 많음) |
 | FULL (OUTER) | 양쪽 전부 (MySQL은 미지원 → UNION으로) |
 | CROSS | 모든 조합 (3 × 4 = 12행) |
 | SELF | 같은 테이블끼리 (직원 – 상사) |
 
 > [!TIP]
-> 실무에서는 **INNER와 LEFT**가 대부분이에요. "없어도 보여줘야 하나?"를 생각하면 고를 수 있어요. 주문 0건인 사용자도 목록에 보여야 하면 LEFT.
+> 실무에서는 INNER와 LEFT가 대부분이다. "없어도 보여줘야 하나?"를 생각하면 고를 수 있다. 주문 0건인 사용자도 목록에 보여야 하면 LEFT.
 
 ## JOIN + 집계
 
@@ -97,7 +97,7 @@ ORDER BY total DESC;
 ```
 
 > [!NOTE]
-> `COUNT(*)`가 아니라 **`COUNT(o.id)`** 를 써야 해요. LEFT JOIN에서 주문이 없는 사용자도 NULL 행이 하나 생기는데, `COUNT(*)`는 그것도 1로 세요.
+> `COUNT(*)`가 아니라 `COUNT(o.id)`를 써야 한다. LEFT JOIN에서 주문이 없는 사용자도 NULL 행이 하나 생기는데, `COUNT(*)`는 그것도 1로 하자.
 
 ## SELF JOIN
 
@@ -110,7 +110,7 @@ LEFT JOIN employees m ON e.manager_id = m.id;
 
 ## N+1 문제
 
-앱이나 서버 코드에서 흔히 만드는 성능 문제예요.
+앱이나 서버 코드에서 흔히 만드는 성능 문제다.
 
 ```kotlin
 val users = db.query("SELECT * FROM users")               // 1번
@@ -120,7 +120,7 @@ for (u in users) {
 // 사용자 100명이면 쿼리 101번!
 ```
 
-해결: **JOIN 한 번**, 또는 `WHERE user_id IN (...)` **한 번**으로 모아서 가져오기.
+해결: JOIN 한 번, 또는 `WHERE user_id IN (...)` 한 번으로 모아서 가져오기.
 
 ```kotlin
 // Room: 관계를 한 번에 (내부적으로 IN 쿼리로 묶어서 가져와요)
@@ -136,10 +136,10 @@ fun observeUsersWithOrders(): Flow<List<UserWithOrders>>
 ```
 
 > [!WARNING]
-> JOIN 조건(`ON`)을 빠뜨리면 **CROSS JOIN**이 되어 행 수가 곱해져요(1만 × 1만 = 1억 행). 결과 행 수가 이상하게 많으면 ON부터 확인하세요.
+> JOIN 조건(`ON`)을 빠뜨리면 CROSS JOIN이 되어 행 수가 곱해진다(1만 × 1만 = 1억 행). 결과 행 수가 이상하게 많으면 ON부터 확인하자.
 
 ## 정리
 
-- JOIN = 나눠진 테이블을 **키로 이어 붙여** 조회.
-- **INNER(양쪽 다 있는 것)** · **LEFT(왼쪽 전부)** 가 대부분, 없는 것 찾기는 **LEFT + IS NULL**.
-- LEFT + 집계는 **COUNT(오른쪽.id)**, 반복 쿼리(**N+1**)는 JOIN이나 IN으로 묶기.
+- JOIN = 나눠진 테이블을 키로 이어 붙여 조회.
+- INNER(양쪽 다 있는 것), LEFT(왼쪽 전부)가 대부분, 없는 것 찾기는 LEFT + IS NULL.
+- LEFT + 집계는 COUNT(오른쪽.id), 반복 쿼리(N+1)는 JOIN이나 IN으로 묶기.

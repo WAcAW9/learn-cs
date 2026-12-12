@@ -1,16 +1,16 @@
 ---
 title: 스택과 큐
-description: 나중에 넣은 것이 먼저 나오는 스택과 먼저 넣은 것이 먼저 나오는 큐의 동작, 구현, 앱과 알고리즘에서 쓰이는 곳을 정리해요.
+description: 나중에 넣은 것이 먼저 나오는 스택과 먼저 넣은 것이 먼저 나오는 큐의 동작, 구현, 앱과 알고리즘에서 쓰이는 곳을 정리한다.
 updated: 2026-12-12
 tags: [cs, 자료구조]
 ---
 
 ## 무엇인가?
 
-넣고 빼는 **순서 규칙**이 정해진 자료구조예요.
+넣고 빼는 순서 규칙이 정해진 자료구조다.
 
 ```text
-스택 (Stack) — LIFO: Last In, First Out      큐 (Queue) — FIFO: First In, First Out
+스택 (Stack) : LIFO: Last In, First Out      큐 (Queue) : FIFO: First In, First Out
    push ↓  ↑ pop                              enqueue → [ 1 | 2 | 3 ] → dequeue
       │ 3 │ ← top                                     뒤로 넣고      앞에서 뺌
       │ 2 │
@@ -23,11 +23,11 @@ tags: [cs, 자료구조]
 | 넣기 | `push` (위에) | `enqueue`/`offer` (뒤에) |
 | 빼기 | `pop` (위에서) | `dequeue`/`poll` (앞에서) |
 | 보기 | `peek` (맨 위) | `peek` (맨 앞) |
-| 시간 | 모두 **O(1)** | 모두 **O(1)** |
+| 시간 | 모두 O(1) | 모두 O(1) |
 
 ## Kotlin에서
 
-`ArrayDeque` 하나로 둘 다 할 수 있어요.
+`ArrayDeque` 하나로 둘 다 할 수 있다.
 
 ```kotlin
 // 스택
@@ -44,7 +44,7 @@ println(queue.first())        // 2 (peek)
 ```
 
 > [!TIP]
-> Java의 `Stack` 클래스는 오래된 설계(동기화 비용)라서 잘 쓰지 않아요. **`ArrayDeque`** 를 쓰세요.
+> Java의 `Stack` 클래스는 오래된 설계(동기화 비용)라서 잘 쓰지 않는다. `ArrayDeque`를 쓰자.
 
 ## 스택이 쓰이는 곳
 
@@ -85,7 +85,7 @@ println(isValid("([)]"))     // false
 | [BFS](../../03-algorithms/dfs-bfs/) | 너비 우선 탐색, 최단 거리 |
 
 > [!NOTE]
-> Android의 `Looper`/`Handler`, Flutter·Dart의 **이벤트 루프**가 모두 **큐**예요. 메인 스레드는 큐에서 이벤트를 하나씩 꺼내 처리해요. 하나가 오래 걸리면 뒤의 이벤트(터치, 화면 그리기)가 줄줄이 밀려서 앱이 버벅여요.
+> Android의 `Looper`/`Handler`, Flutter, Dart의 이벤트 루프가 모두 큐다. 메인 스레드는 큐에서 이벤트를 하나씩 꺼내 처리한다. 하나가 오래 걸리면 뒤의 이벤트(터치, 화면 그리기)가 줄줄이 밀려서 앱이 버벅인다.
 
 ## 변형
 
@@ -93,10 +93,10 @@ println(isValid("([)]"))     // false
 |---|---|
 | **덱 (Deque)** | 양쪽 끝에서 넣고 빼기 가능 (스택 + 큐) |
 | **원형 큐** | 배열 끝과 처음을 이어서 공간 재사용 (`ArrayDeque` 내부 구조) |
-| **우선순위 큐** | 넣은 순서가 아니라 **우선순위**대로 나옴 → [힙](../heap/) |
+| **우선순위 큐** | 넣은 순서가 아니라 우선순위대로 나옴 → [힙](../heap/) |
 
 ## 정리
 
-- 스택 = **LIFO**(접시), 큐 = **FIFO**(줄), 모든 연산 **O(1)**.
-- 스택: **콜 스택, 뒤로 가기, Undo, DFS** / 큐: **이벤트 루프, 작업 대기열, BFS**.
-- Kotlin에서는 둘 다 **`ArrayDeque`**.
+- 스택 = LIFO(접시), 큐 = FIFO(줄), 모든 연산 O(1).
+- 스택: 콜 스택, 뒤로 가기, Undo, DFS / 큐: 이벤트 루프, 작업 대기열, BFS.
+- Kotlin에서는 둘 다 `ArrayDeque`.

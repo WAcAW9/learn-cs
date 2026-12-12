@@ -1,20 +1,20 @@
 # CS 기초 노트
 
-컴퓨터 구조부터 자료구조, 알고리즘, 운영체제, 네트워크, 데이터베이스까지 개발자가 알아야 할 CS 기초를 개념 하나씩 핵심만 정리하는 노트예요.
+컴퓨터 구조부터 자료구조, 알고리즘, 운영체제, 네트워크, 데이터베이스까지 개발자가 알아야 할 CS 기초를 개념 하나씩 핵심만 정리하는 노트다.
 
 사이트: https://wacaw9.github.io/learn-cs/
 
 ## 새 페이지 채우기
 
-1. 정리할 페이지 파일(예: `01-computer-architecture/components.md`)을 열고, `_templates/page-template.md`의 틀을 복사해 붙여 채워요.
-2. 맨 위 `description`, `updated`, `tags`도 채워요.
-3. 다 썼으면 `_data/nav.yml`에서 그 페이지의 `badge: "wip"`를 지우거나 `"new"`로 바꿔요.
-4. 커밋 → 푸시하면 1~2분 뒤 사이트에 반영돼요.
+1. 정리할 페이지 파일(예: `01-computer-architecture/components.md`)을 열고, `_templates/page-template.md`의 틀을 복사해 붙여 채운다.
+2. 맨 위 `description`, `updated`, `tags`도 채운다.
+3. 다 썼으면 `_data/nav.yml`에서 그 페이지의 `badge: "wip"`를 지우거나 `"new"`로 바꾼다.
+4. 커밋 → 푸시하면 1~2분 뒤 사이트에 반영된다.
 
 ## 새 페이지 추가하기
 
-1. 폴더 안에 `영문-이름.md` 파일을 만들어요.
-2. `_data/nav.yml`의 해당 폴더 아래에 `title`과 `url`(`/폴더/파일이름/`)을 추가해요.
+1. 폴더 안에 `영문-이름.md` 파일을 만든다.
+2. `_data/nav.yml`의 해당 폴더 아래에 `title`과 `url`(`/폴더/파일이름/`)을 추가한다.
 
 ## 폴더 구조
 
