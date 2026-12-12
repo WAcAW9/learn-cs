@@ -35,10 +35,10 @@ Set-Cookie: sid=abc123; HttpOnly; Secure; SameSite=Lax; Max-Age=3600
 ## 세션 (Session)
 
 ```text
-① 로그인 성공 → 서버가 세션 저장소에 {sid: abc123 → userId: 42} 저장
-② 응답: Set-Cookie: sid=abc123
-③ 이후 요청: Cookie: sid=abc123 → 서버가 저장소에서 찾아 "42번 사용자"
-④ 로그아웃: 서버에서 abc123 삭제 → 즉시 무효
+1. 로그인 성공 → 서버가 세션 저장소에 {sid: abc123 → userId: 42} 저장
+2. 응답: Set-Cookie: sid=abc123
+3. 이후 요청: Cookie: sid=abc123 → 서버가 저장소에서 찾아 "42번 사용자"
+4. 로그아웃: 서버에서 abc123 삭제 → 즉시 무효
 ```
 
 | 장점 | 단점 |
@@ -52,7 +52,7 @@ Set-Cookie: sid=abc123; HttpOnly; Secure; SameSite=Lax; Max-Age=3600
 
 ```text
 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiIsImV4cCI6MTc2NTUwMDAwMH0.sIgNaTuRe
-└── 헤더 (알고리즘) ──┘ └──── 페이로드 (내용) ────────────────┘ └ 서명 ┘
+└────── 헤더 ──────┘ └────────── 페이로드 (내용) ──────────┘ └ 서명 ─┘
 ```
 
 ```json

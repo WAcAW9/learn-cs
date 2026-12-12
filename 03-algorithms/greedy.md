@@ -65,8 +65,8 @@ fun greedyCoins(coins: List<Int>, amount: Int): Int {
     return if (left == 0) count else -1
 }
 
-println(greedyCoins(listOf(500, 100, 50, 10), 1260))   // 6 (500×2 + 100×2 + 50×1 + 10×1) ✅
-println(greedyCoins(listOf(12, 5, 1), 15))             // 4 (12 + 1+1+1) ❌ 정답은 3 (5×3)
+println(greedyCoins(listOf(500, 100, 50, 10), 1260))   // 6 (500×2 + 100×2 + 50×1 + 10×1) ✓
+println(greedyCoins(listOf(12, 5, 1), 15))             // 4 (12 + 1+1+1) ✗ 정답은 3 (5×3)
 ```
 
 | 동전 | 그리디가 맞나? | 이유 |

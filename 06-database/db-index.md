@@ -29,7 +29,7 @@ SELECT * FROM users WHERE email = 'ga@example.com';
       [ D  H ]          [ R  W ]            ← 중간 노드: 길 안내
      /   |   \         /   |   \
   [A..C][D..G][H..L] [M..Q][R..V][W..Z]     ← 리프: 키 + 행 위치
-     ⇄     ⇄     ⇄      ⇄     ⇄              ← 리프끼리 연결 (범위 검색에 유리)
+     ↔     ↔     ↔      ↔     ↔              ← 리프끼리 연결 (범위 검색에 유리)
 ```
 
 - 노드 하나에 **키가 수백 개** → 높이가 아주 낮음 (수백만 행도 3~4층)
@@ -78,10 +78,10 @@ CREATE INDEX idx_orders_user_date ON orders(user_id, created_at);
 ## 인덱스를 못 타는 경우
 
 ```sql
-WHERE LOWER(email) = 'ga@example.com'   -- ❌ 열을 함수로 가공
-WHERE amount + 1000 > 5000              -- ❌ 열에 연산
-WHERE name LIKE '%가영'                  -- ❌ 앞이 와일드카드 (뒤 %는 ✅)
-WHERE CAST(phone AS INTEGER) = 1012345678 -- ❌ 타입 변환
+WHERE LOWER(email) = 'ga@example.com'   -- ✗ 열을 함수로 가공
+WHERE amount + 1000 > 5000              -- ✗ 열에 연산
+WHERE name LIKE '%가영'                  -- ✗ 앞이 와일드카드 (뒤 %는 ✓)
+WHERE CAST(phone AS INTEGER) = 1012345678 -- ✗ 타입 변환
 ```
 
 **열은 그대로 두고, 값 쪽을 가공**하세요: `WHERE amount > 4000`.
@@ -93,8 +93,8 @@ DB가 인덱스를 쓰는지 직접 확인할 수 있어요.
 ```sql
 -- SQLite
 EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'ga@example.com';
---  SEARCH users USING INDEX idx_users_email (email=?)   ✅
---  SCAN users                                          ❌ 전체 스캔
+--  SEARCH users USING INDEX idx_users_email (email=?)   ✓
+--  SCAN users                                          ✗ 전체 스캔
 
 -- MySQL / PostgreSQL
 EXPLAIN SELECT ...;

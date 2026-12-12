@@ -15,7 +15,7 @@ tags: [보안, 실무, 웹]
 입력값을 SQL 문자열에 **그대로 이어 붙이면**, 입력이 SQL 명령의 일부가 돼요.
 
 ```kotlin
-// ❌ 위험
+// ✗ 위험
 val sql = "SELECT * FROM users WHERE name = '$input' AND password = '$pw'"
 ```
 
@@ -28,7 +28,7 @@ input = ' OR '1'='1' --
 **방어: 파라미터 바인딩 (Prepared Statement)**
 
 ```kotlin
-// ✅ 값은 "데이터"로만 전달돼서 SQL로 해석되지 않음
+// ✓ 값은 "데이터"로만 전달돼서 SQL로 해석되지 않음
 db.rawQuery("SELECT * FROM users WHERE name = ?", arrayOf(input))
 
 // Room

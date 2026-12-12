@@ -12,7 +12,7 @@ tags: [cs, 네트워크, api]
 > **URL은 "무엇(자원)"을, HTTP 메서드는 "어떻게(행동)"를 나타낸다.**
 
 ```text
-❌ 동사형 URL                    ✅ REST
+✗ 동사형 URL                    ✓ REST
 POST /getMemoList                GET    /memos
 POST /createMemo                 POST   /memos
 POST /updateMemo?id=42           PATCH  /memos/42

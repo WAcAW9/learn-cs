@@ -1,3 +1,15 @@
+/* 코드용 고정폭 폰트: 영문·기호(JetBrains Mono)는 0.6em, 한글(나눔고딕코딩, 1.2배)은 1.2em
+   → 한글 한 글자 = 영문 두 칸이라 코드 블록 안의 그림(박스·화살표)이 정확히 맞아요. */
+@font-face {
+  font-family: "NoteMono"; src: url("../fonts/NoteMono.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: "NoteMonoKR"; src: url("../fonts/NoteMonoKR.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3;
+}
+
 /* ==========================================================
    색상 — 소프트 다크(기본) / 라이트
    --accent     : 메인 색 (현재 위치, 링크, 다음 버튼)
@@ -98,7 +110,7 @@ html[data-theme="light"] {
   --toc-w: 210px;
   --content-w: 700px;
   --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
+  --mono: "NoteMono", "NoteMonoKR", "JetBrains Mono", "D2Coding", Consolas, monospace;
 }
 
 /* 테마 버튼 아이콘: 지금 다크면 해(→라이트), 라이트면 달(→다크) */
@@ -409,3 +421,6 @@ h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus { opac
 .highlight .o, .highlight .ow, .highlight .p { color: var(--c-op); }
 .highlight .gp { color: var(--c-comment); user-select: none; }
 .highlight .err { color: inherit; background: none; }
+
+/* 그림(텍스트) 코드 블록: 줄 간격을 줄여 박스 선이 이어져 보이게 */
+.doc-body .language-text pre, .doc-body .language-plaintext pre { line-height: 1.45; }

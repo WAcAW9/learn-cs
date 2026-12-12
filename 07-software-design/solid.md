@@ -20,7 +20,7 @@ tags: [cs, 설계, solid]
 ## S — 단일 책임 원칙
 
 ```kotlin
-// ❌ 화면, 네트워크, 저장, 포맷팅을 한 클래스가
+// ✗ 화면, 네트워크, 저장, 포맷팅을 한 클래스가
 class UserManager {
     fun fetchUser(id: Long): User { /* HTTP */ }
     fun saveToDb(user: User) { /* SQL */ }
@@ -32,7 +32,7 @@ class UserManager {
 API가 바뀌어도, DB가 바뀌어도, 디자인이 바뀌어도 **이 클래스를 고쳐야** 해요.
 
 ```kotlin
-// ✅ 이유별로 나누기
+// ✓ 이유별로 나누기
 class UserApi            // 서버 명세가 바뀌면
 class UserDao            // DB 구조가 바뀌면
 class UserRepository     // 데이터 정책이 바뀌면
@@ -42,7 +42,7 @@ class ProfileViewModel   // 화면 동작이 바뀌면
 ## O — 개방-폐쇄 원칙
 
 ```kotlin
-// ❌ 결제 수단이 늘 때마다 이 함수를 고쳐야 함
+// ✗ 결제 수단이 늘 때마다 이 함수를 고쳐야 함
 fun pay(type: String, amount: Long) = when (type) {
     "card" -> { /* ... */ }
     "kakao" -> { /* ... */ }
@@ -50,7 +50,7 @@ fun pay(type: String, amount: Long) = when (type) {
     else -> error("unknown")
 }
 
-// ✅ 새 결제 수단은 클래스를 "추가"만
+// ✓ 새 결제 수단은 클래스를 "추가"만
 interface PaymentMethod { fun pay(amount: Long) }
 class CardPayment : PaymentMethod { override fun pay(amount: Long) { /* ... */ } }
 class KakaoPayment : PaymentMethod { override fun pay(amount: Long) { /* ... */ } }
@@ -66,7 +66,7 @@ class Checkout(private val method: PaymentMethod) {
 ## L — 리스코프 치환 원칙
 
 ```kotlin
-// ❌ 유명한 예: 정사각형은 직사각형이다?
+// ✗ 유명한 예: 정사각형은 직사각형이다?
 open class Rectangle { open var width = 0; open var height = 0 }
 class Square : Rectangle() {
     override var width get() = super.width; set(v) { super.width = v; super.height = v }
@@ -84,7 +84,7 @@ fun resize(r: Rectangle) {
 ## I — 인터페이스 분리 원칙
 
 ```kotlin
-// ❌ 너무 큰 인터페이스
+// ✗ 너무 큰 인터페이스
 interface Machine { fun print(); fun scan(); fun fax() }
 class SimplePrinter : Machine {
     override fun print() { /* ok */ }
@@ -92,7 +92,7 @@ class SimplePrinter : Machine {
     override fun fax() = throw UnsupportedOperationException()
 }
 
-// ✅ 작게 나누기
+// ✓ 작게 나누기
 interface Printer { fun print() }
 interface Scanner { fun scan() }
 class SimplePrinter : Printer { override fun print() { } }
@@ -102,12 +102,12 @@ class OfficeMachine : Printer, Scanner { /* ... */ }
 ## D — 의존 역전 원칙
 
 ```kotlin
-// ❌ ViewModel이 구체 클래스에 직접 의존
+// ✗ ViewModel이 구체 클래스에 직접 의존
 class MemoViewModel : ViewModel() {
     private val repo = RoomMemoRepository(AppDatabase.get())   // DB를 바꾸거나 테스트하기 어려움
 }
 
-// ✅ 인터페이스에 의존하고, 구현은 밖에서 넣어줌
+// ✓ 인터페이스에 의존하고, 구현은 밖에서 넣어줌
 interface MemoRepository { suspend fun all(): List<Memo> }
 
 class MemoViewModel(private val repo: MemoRepository) : ViewModel()
@@ -118,8 +118,8 @@ class MemoViewModel(private val repo: MemoRepository) : ViewModel()
 
 ```text
 의존 방향
-❌  ViewModel ──▶ RoomMemoRepository
-✅  ViewModel ──▶ MemoRepository(인터페이스) ◀── RoomMemoRepository
+✗  ViewModel ──▶ RoomMemoRepository
+✓  ViewModel ──▶ MemoRepository(인터페이스) ◀── RoomMemoRepository
                     (상위가 정한 약속을 하위가 구현 → "역전")
 ```
 

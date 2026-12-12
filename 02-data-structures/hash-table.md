@@ -34,10 +34,10 @@ tags: [cs, 자료구조, 해시]
 
 ```kotlin
 val bannedIds: List<Long> = loadBannedIds()          // 10만 개
-posts.filter { it.authorId !in bannedIds }           // ❌ 글마다 10만 번 비교
+posts.filter { it.authorId !in bannedIds }           // ✗ 글마다 10만 번 비교
 
 val bannedSet: Set<Long> = bannedIds.toHashSet()
-posts.filter { it.authorId !in bannedSet }           // ✅ 글마다 한 번에 확인
+posts.filter { it.authorId !in bannedSet }           // ✓ 글마다 한 번에 확인
 ```
 
 > [!TIP]
@@ -73,7 +73,7 @@ val set = hashSetOf(Point(1, 2))
 println(Point(1, 2) in set)                      // false 😱 (다른 객체로 취급)
 
 data class P(val x: Int, val y: Int)             // data class가 둘 다 자동 생성
-println(P(1, 2) in hashSetOf(P(1, 2)))           // true ✅
+println(P(1, 2) in hashSetOf(P(1, 2)))           // true ✓
 ```
 
 > [!WARNING]

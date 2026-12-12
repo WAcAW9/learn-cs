@@ -34,8 +34,8 @@ class BankAccount(initial: Long) {
 }
 
 val acc = BankAccount(10_000)
-// acc.balance = -999   ❌ 컴파일 에러
-acc.withdraw(3_000)     // ✅
+// acc.balance = -999   ✗ 컴파일 에러
+acc.withdraw(3_000)     // ✓
 ```
 
 **왜?** 잔액이 음수가 되는 일이 **절대 생기지 않음**을 이 클래스 하나만 보면 보장할 수 있어요.
@@ -101,10 +101,10 @@ shapes.forEach { println(it.area()) }    // 각자 자기 방식으로 계산
 상속은 강력하지만 **부모가 바뀌면 자식이 모두 영향**을 받고, 계층이 깊어지면 이해하기 어려워요.
 
 ```kotlin
-// ❌ 상속으로 기능 섞기: 로그도 남기고 캐시도 하는 저장소?
+// ✗ 상속으로 기능 섞기: 로그도 남기고 캐시도 하는 저장소?
 // class CachedLoggingRepository : LoggingRepository() ... 계층 폭발
 
-// ✅ 조합: 필요한 부품을 갖고 있기 (has-a)
+// ✓ 조합: 필요한 부품을 갖고 있기 (has-a)
 class MemoRepository(
     private val api: MemoApi,
     private val cache: Cache,

@@ -24,10 +24,10 @@ tags: [cs, 설계, 함수형]
 - **부수 효과 없음** (밖의 변수 변경, 파일·네트워크·로그 출력 X)
 
 ```kotlin
-// ✅ 순수
+// ✓ 순수
 fun totalPrice(items: List<Item>): Long = items.sumOf { it.price * it.qty }
 
-// ❌ 순수하지 않음: 밖의 상태를 읽고 바꿈
+// ✗ 순수하지 않음: 밖의 상태를 읽고 바꿈
 var discount = 0.1
 var lastTotal = 0L
 fun totalPriceImpure(items: List<Item>): Long {
@@ -96,13 +96,13 @@ val names2 = users
 ## 현대 앱 = 둘의 조합
 
 ```text
-       객체지향의 틀                         함수형의 내용
-┌──────────────────────────┐
+      객체지향의 틀              함수형의 내용
+┌────────────────────────────┐
 │ ViewModel (객체, 생명주기) │   uiState = repository.items
-│                           │       .map { it.filter(...) }        ← 순수 변환
-│  private _state (캡슐화)   │   _state.update { it.copy(...) }      ← 불변 갱신
-└──────────────────────────┘
-       UI = f(state)  ← Compose / Flutter: 상태를 받아 화면을 반환하는 "함수"
+│                            │       .map { it.filter(...) }        ← 순수 변환
+│ private _state (캡슐화)    │   _state.update { it.copy(...) }    ← 불변 갱신
+└────────────────────────────┘
+  UI = f(state)  ← Compose / Flutter: 상태를 받아 화면을 반환하는 "함수"
 ```
 
 | 현대 기술 | 함수형 아이디어 |

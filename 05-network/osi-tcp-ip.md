@@ -61,7 +61,8 @@ tags: [cs, 네트워크]
 
 ```text
 https://api.example.com:443/users
-         └ DNS로 IP 주소로 바뀜   └ 포트 (HTTPS 기본 443)
+        └─ DNS로 IP 주소로 바뀜
+                        └─ 포트 (HTTPS 기본 443)
 ```
 
 > [!NOTE]
