@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────
+# 사이트 기본 설정 — 여기만 바꾸면 됩니다
+# ─────────────────────────────────────────────
+title: "CS 기초 노트"
+description: "컴퓨터 과학 기초를 쉽고 핵심만 정리한 노트"
+github_url: "https://github.com/WAcAW9/learn-cs"
+prompt_name: "learn-cs"    # 상단에 보이는  ~/learn-cs $  부분
+
+# 저장소 이름과 같아야 해요
+baseurl: "/learn-cs"
+url: "https://wacaw9.github.io"
+
+# ─────────────────────────────────────────────
+# 아래는 건드리지 않아도 됩니다
+# ─────────────────────────────────────────────
+lang: ko
+permalink: pretty          # /part2/dart-intro/ 처럼 깔끔한 주소
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: doc
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _templates

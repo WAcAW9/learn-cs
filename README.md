@@ -1,0 +1,49 @@
+# CS 기초 노트
+
+자료구조, 알고리즘, 운영체제, 네트워크, 데이터베이스까지 개발자가 알아야 할 CS 기초를 개념 하나씩 핵심만 정리하는 노트예요.
+
+사이트: https://wacaw9.github.io/learn-cs/
+
+## 새 페이지 채우기
+
+1. 정리할 페이지 파일(예: `01-data-structures/array-list.md`)을 열고, `_templates/page-template.md`의 틀을 복사해 붙여 채워요.
+2. 맨 위 `description`, `updated`, `tags`도 채워요.
+3. 다 썼으면 `_data/nav.yml`에서 그 페이지의 `badge: "wip"`를 지우거나 `"new"`로 바꿔요.
+4. 커밋 → 푸시하면 1~2분 뒤 사이트에 반영돼요.
+
+## 새 페이지 추가하기
+
+1. 폴더 안에 `영문-이름.md` 파일을 만들어요.
+2. `_data/nav.yml`의 해당 폴더 아래에 `title`과 `url`(`/폴더/파일이름/`)을 추가해요.
+
+## 폴더 구조
+
+```
+learn-cs/
+├── _config.yml        ← 사이트 제목, 주소
+├── _data/nav.yml      ← 왼쪽 목차 (순서 = 이전/다음 순서)
+├── _templates/        ← 새 페이지 틀 (사이트에는 안 올라감)
+├── index.md           ← 첫 페이지 (전체 목차)
+├── 00-start/           ← 00-시작하기
+├── 01-data-structures/ ← 01-자료구조
+├── 02-algorithms/      ← 02-알고리즘
+├── 03-os/              ← 03-운영체제
+├── 04-network/         ← 04-네트워크
+├── 05-database/        ← 05-데이터베이스
+├── 06-architecture/    ← 06-컴퓨터구조
+├── 07-software/        ← 07-소프트웨어-설계
+├── _layouts/, _includes/, assets/   ← 디자인 (거의 안 건드려도 됨)
+└── search.json        ← 검색용 (자동 생성)
+```
+
+## 쓸 수 있는 안내 박스
+
+```
+> [!NOTE]       참고
+> [!TIP]        팁
+> [!IMPORTANT]  중요
+> [!WARNING]    주의
+> [!CAUTION]    경고
+```
+
+색 바꾸기: `assets/css/style.css` 맨 위의 `--accent`, `--green` (다크/라이트 각각)
