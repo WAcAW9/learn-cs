@@ -1,19 +1,18 @@
 <nav class="sidebar" aria-label="전체 목차" data-sidebar>
-  <p class="panel-title">EXPLORER</p>
   {% for group in site.data.nav %}
   {% assign is_open = false %}
   {% for item in group.items %}{% if item.url == page.url %}{% assign is_open = true %}{% endif %}{% endfor %}
-  <details class="folder" {% if is_open %}open{% endif %}>
-    <summary>{{ group.folder }}/</summary>
+  <details class="nav-group" {% if is_open %}open{% endif %}>
+    <summary>
+      {% if group.num %}<span class="nav-num">{{ group.num }}</span>{% endif %}
+      <span>{{ group.section }}</span>
+    </summary>
     <ul>
       {% for item in group.items %}
-      {% assign parts = item.url | split: "/" %}
-      {% if parts.size == 0 %}{% assign fname = "index" %}{% else %}{% assign fname = parts | last %}{% endif %}
       <li>
-        <a href="{{ item.url | relative_url }}" title="{{ item.title }}" {% if item.url == page.url %}aria-current="page"{% endif %}>
-          <span class="tree" aria-hidden="true">{% if forloop.last %}└─{% else %}├─{% endif %}</span>
-          <span class="fname">{{ fname }}.md</span>
-          {% if item.badge %}<span class="badge">{{ item.badge }}</span>{% endif %}
+        <a href="{{ item.url | relative_url }}" {% if item.url == page.url %}aria-current="page"{% endif %}>
+          <span class="nav-text">{{ item.title }}</span>
+          {% if item.badge == "wip" %}<span class="wip-dot" title="아직 정리 전"><span class="sr-only">준비 중</span></span>{% elsif item.badge %}<span class="badge">{{ item.badge }}</span>{% endif %}
         </a>
       </li>
       {% endfor %}

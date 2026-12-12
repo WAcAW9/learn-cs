@@ -2,19 +2,24 @@
   var root = document.documentElement;
   var body = document.querySelector('.doc-body');
 
-  /* ---------- 1. 테마: auto → dark → light 순서로 바뀜 ---------- */
+  /* ---------- 1. 테마: 다크 ↔ 라이트 (처음엔 시스템 설정을 따름) ---------- */
   var themeBtn = document.querySelector('[data-theme-toggle]');
-  var themeLabel = document.querySelector('[data-theme-label]');
-  var order = ['auto', 'dark', 'light'];
-  function showTheme(t) { if (themeLabel) themeLabel.textContent = t; }
-  showTheme(root.getAttribute('data-theme') || 'auto');
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function effectiveTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'dark' || t === 'light') return t;
+    return media && media.matches ? 'light' : 'dark';
+  }
+  function syncThemeLabel() {
+    if (themeBtn) themeBtn.setAttribute('aria-label', effectiveTheme() === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+  }
+  syncThemeLabel();
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme') || 'auto';
-      var next = order[(order.indexOf(cur) + 1) % order.length];
+      var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
-      showTheme(next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+      syncThemeLabel();
     });
   }
 
@@ -61,9 +66,6 @@
     if (!headings.length) return null;
     var top = document.createElement('ul');
     var sub = null;
-    var first = document.createElement('li');
-    first.innerHTML = '<a href="#_top">top</a>';
-    top.appendChild(first);
     headings.forEach(function (h) {
       var li = document.createElement('li');
       var a = document.createElement('a');
@@ -93,7 +95,7 @@
   var tocLinks = document.querySelectorAll('.toc .toc-list a');
   function onScroll() {
     var y = window.scrollY + 120;
-    var activeId = '_top';
+    var activeId = headings.length ? headings[0].id : '';
     headings.forEach(function (h) { if (h.offsetTop <= y) activeId = h.id; });
     tocLinks.forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
@@ -114,20 +116,20 @@
   body.querySelectorAll('div.highlighter-rouge').forEach(function (block) {
     var m = block.className.match(/language-(\S+)/);
     var lang = m ? m[1] : '';
-    var labels = { shell: 'terminal', bash: 'terminal', sh: 'terminal', console: 'terminal', plaintext: 'text' };
+    var labels = { shell: '터미널', bash: '터미널', sh: '터미널', console: '터미널', powershell: '터미널', plaintext: '텍스트' };
     var bar = document.createElement('div');
     bar.className = 'code-bar';
     var tag = document.createElement('span');
-    tag.textContent = labels[lang] || lang || 'text';
+    tag.textContent = labels[lang] || lang || '텍스트';
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'copy-btn';
-    btn.textContent = '[ 복사 ]';
+    btn.textContent = '복사';
     btn.addEventListener('click', function () {
       var code = block.querySelector('pre');
       navigator.clipboard.writeText(code.innerText).then(function () {
-        btn.textContent = '[ 복사됨 ✓ ]';
-        setTimeout(function () { btn.textContent = '[ 복사 ]'; }, 1500);
+        btn.textContent = '복사됨';
+        setTimeout(function () { btn.textContent = '복사'; }, 1500);
       });
     });
     bar.appendChild(tag);
@@ -136,14 +138,14 @@
   });
 
   /* ---------- 5. 안내 박스:  > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] ---------- */
-  var calloutNames = { note: '[NOTE]', tip: '[TIP]', important: '[IMPORTANT]', warning: '[WARN]', caution: '[CAUTION]' };
+  var calloutNames = { note: '참고', tip: '팁', important: '중요', warning: '주의', caution: '경고' };
   body.querySelectorAll('blockquote').forEach(function (bq) {
     var p = bq.querySelector('p');
     if (!p) return;
     var m = p.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]([^\n<]*)(?:<br\s*\/?>|\n)?/i);
     if (!m) return;
     var type = m[1].toLowerCase();
-    var title = calloutNames[type] + (m[2].trim() ? ' ' + m[2].trim() : '');
+    var title = m[2].trim() || calloutNames[type];
     p.innerHTML = p.innerHTML.slice(m[0].length);
     if (!p.innerHTML.trim()) p.remove();
     bq.classList.add('callout', type);

@@ -46,4 +46,4 @@ learn-cs/
 > [!CAUTION]    경고
 ```
 
-색 바꾸기: `assets/css/style.css` 맨 위의 `--accent`, `--green` (다크/라이트 각각)
+색 바꾸기: `assets/css/style.css` 맨 위의 `--accent`, `--accent-bg` (다크/라이트 각각)

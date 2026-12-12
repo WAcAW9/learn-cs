@@ -1,8 +1,10 @@
-# 왼쪽 EXPLORER(파일 트리) 목차
+# 왼쪽 사이드바 목차
+# num: 섹션 번호, section: 섹션 이름, items: 그 안의 페이지들
 # 페이지를 새로 만들면 여기에 한 줄 추가하세요. 순서 = 사이드바 순서 = 이전/다음 버튼 순서
 # badge 를 지우면 표시가 사라져요 (내용을 채운 뒤 wip 를 지우거나 new 로 바꾸세요)
 
-- folder: "00-시작하기"
+- num: "00"
+  section: "시작하기"
   items:
     - title: "이 노트에 대하여"
       url: "/"
@@ -10,7 +12,8 @@
       url: "/00-start/how-to-study/"
       badge: "wip"
 
-- folder: "01-자료구조"
+- num: "01"
+  section: "자료구조"
   items:
     - title: "배열과 리스트"
       url: "/01-data-structures/array-list/"
@@ -31,7 +34,8 @@
       url: "/01-data-structures/graph/"
       badge: "wip"
 
-- folder: "02-알고리즘"
+- num: "02"
+  section: "알고리즘"
   items:
     - title: "시간 복잡도와 공간 복잡도"
       url: "/02-algorithms/complexity/"
@@ -52,7 +56,8 @@
       url: "/02-algorithms/greedy/"
       badge: "wip"
 
-- folder: "03-운영체제"
+- num: "03"
+  section: "운영체제"
   items:
     - title: "프로세스와 스레드"
       url: "/03-os/process-thread/"
@@ -70,7 +75,8 @@
       url: "/03-os/memory/"
       badge: "wip"
 
-- folder: "04-네트워크"
+- num: "04"
+  section: "네트워크"
   items:
     - title: "OSI 7계층과 TCP/IP"
       url: "/04-network/osi-tcp-ip/"
@@ -88,7 +94,8 @@
       url: "/04-network/rest-api/"
       badge: "wip"
 
-- folder: "05-데이터베이스"
+- num: "05"
+  section: "데이터베이스"
   items:
     - title: "관계형 데이터베이스"
       url: "/05-database/relational-db/"
@@ -106,7 +113,8 @@
       url: "/05-database/normalization/"
       badge: "wip"
 
-- folder: "06-컴퓨터구조"
+- num: "06"
+  section: "컴퓨터구조"
   items:
     - title: "CPU와 메모리"
       url: "/06-architecture/cpu-memory/"
@@ -115,7 +123,8 @@
       url: "/06-architecture/cache/"
       badge: "wip"
 
-- folder: "07-소프트웨어-설계"
+- num: "07"
+  section: "소프트웨어 설계"
   items:
     - title: "객체지향과 SOLID"
       url: "/07-software/oop-solid/"

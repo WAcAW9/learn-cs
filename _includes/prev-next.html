@@ -17,19 +17,15 @@
   <nav class="pager" aria-label="이전/다음 페이지">
     {% if prev_i >= 0 %}
       {% assign p = flat[prev_i] %}
-      {% assign parts = p.url | split: "/" %}
-      {% if parts.size == 0 %}{% assign pname = "index" %}{% else %}{% assign pname = parts | last %}{% endif %}
       <a class="pager-link prev" href="{{ p.url | relative_url }}" rel="prev">
-        <span class="pager-cmd">&lt; cd ../{{ pname }}.md</span>
+        <span class="pager-label">이전</span>
         <span class="pager-title">{{ p.title }}</span>
       </a>
     {% else %}<span></span>{% endif %}
     {% if next_i < flat.size %}
       {% assign n = flat[next_i] %}
-      {% assign parts = n.url | split: "/" %}
-      {% if parts.size == 0 %}{% assign nname = "index" %}{% else %}{% assign nname = parts | last %}{% endif %}
       <a class="pager-link next" href="{{ n.url | relative_url }}" rel="next">
-        <span class="pager-cmd">next: {{ nname }}.md &gt;</span>
+        <span class="pager-label">다음</span>
         <span class="pager-title">{{ n.title }}</span>
       </a>
     {% endif %}

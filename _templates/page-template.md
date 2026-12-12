@@ -67,10 +67,10 @@ tags: [태그1, 태그2]
 
 <!--
   쓸 수 있는 안내 박스 5가지
-  > [!NOTE]       [NOTE]       참고 (파랑)
-  > [!TIP]        [TIP]        팁 (초록)
-  > [!IMPORTANT]  [IMPORTANT]  중요 (보라)
-  > [!WARNING]    [WARN]       주의 (노랑)
-  > [!CAUTION]    [CAUTION]    경고 (빨강)
-  > [!TIP] 덧붙일 말            ← [TIP] 덧붙일 말 처럼 보여요
+  > [!NOTE]       참고 (파랑)
+  > [!TIP]        팁 (초록)
+  > [!IMPORTANT]  중요 (보라)
+  > [!WARNING]    주의 (노랑)
+  > [!CAUTION]    경고 (빨강)
+  > [!TIP] 직접 쓴 제목   ← "팁" 대신 이 제목이 보여요
 -->
