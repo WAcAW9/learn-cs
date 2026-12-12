@@ -19,7 +19,7 @@ ACID의 **I(격리성)** 를 완벽하게 지키면 트랜잭션을 **한 줄로
 
 ```text
 T1: UPDATE 잔액 = 0 (아직 커밋 안 함)
-T2:                          SELECT 잔액 → 0  😱
+T2:                          SELECT 잔액 → 0  ← 이상!
 T1: ROLLBACK (잔액은 원래 10만원)
 → T2는 존재한 적 없는 값을 봤음
 ```
@@ -31,7 +31,7 @@ T1: ROLLBACK (잔액은 원래 10만원)
 ```text
 T1: SELECT 가격 → 1000
 T2:                UPDATE 가격 = 1200; COMMIT
-T1: SELECT 가격 → 1200   😱 (같은 트랜잭션인데 달라짐)
+T1: SELECT 가격 → 1200   ← 이상! (같은 트랜잭션인데 달라짐)
 ```
 
 ### 3. 팬텀 리드 (Phantom Read)
@@ -41,7 +41,7 @@ T1: SELECT 가격 → 1200   😱 (같은 트랜잭션인데 달라짐)
 ```text
 T1: SELECT COUNT(*) WHERE 나이 > 20 → 5
 T2:                INSERT (나이 25); COMMIT
-T1: SELECT COUNT(*) WHERE 나이 > 20 → 6   😱 (유령 행)
+T1: SELECT COUNT(*) WHERE 나이 > 20 → 6   ← 이상! (유령 행)
 ```
 
 ## 4가지 격리 수준
@@ -77,7 +77,7 @@ T1: SELECT 가격 → 1000 (자기 스냅샷 기준)  → 반복 가능한 읽�
 재고 = 10
 T1: SELECT 재고 → 10            T2: SELECT 재고 → 10
 T1: UPDATE 재고 = 10 - 1 = 9    T2: UPDATE 재고 = 10 - 1 = 9
-→ 두 개 팔렸는데 재고는 9   😱 (Lost Update)
+→ 두 개 팔렸는데 재고는 9   ← 이상! (Lost Update)
 ```
 
 해결 방법:

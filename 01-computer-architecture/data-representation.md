@@ -50,7 +50,7 @@ println(0xFF)                  // 255
 
 ```kotlin
 val max = Int.MAX_VALUE        // 2,147,483,647 (32비트)
-println(max + 1)               // -2147483648  😱
+println(max + 1)               // -2147483648  ← 이상!
 println(max.toLong() + 1)      // 2147483648   ✓
 ```
 

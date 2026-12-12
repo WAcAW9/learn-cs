@@ -70,7 +70,7 @@ posts.filter { it.authorId !in bannedSet }           // ✓ 글마다 한 번에
 ```kotlin
 class Point(val x: Int, val y: Int)              // equals/hashCode 없음
 val set = hashSetOf(Point(1, 2))
-println(Point(1, 2) in set)                      // false 😱 (다른 객체로 취급)
+println(Point(1, 2) in set)                      // false ← 이상! (다른 객체로 취급)
 
 data class P(val x: Int, val y: Int)             // data class가 둘 다 자동 생성
 println(P(1, 2) in hashSetOf(P(1, 2)))           // true ✓
