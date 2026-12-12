@@ -1,5 +1,5 @@
 ---
-title: 배열과 리스트
+title: 투 포인터와 슬라이딩 윈도우
 description:
 ---
 

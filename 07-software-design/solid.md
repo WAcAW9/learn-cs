@@ -1,5 +1,5 @@
 ---
-title: 동기화
+title: SOLID 원칙
 description:
 ---
 

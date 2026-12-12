@@ -1,5 +1,5 @@
 ---
-title: 트랜잭션
+title: 운영체제의 역할과 시스템 콜
 description:
 ---
 

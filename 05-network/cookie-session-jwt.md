@@ -1,5 +1,5 @@
 ---
-title: 객체지향과 SOLID
+title: 쿠키 · 세션 · JWT
 description:
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 시간 복잡도와 공간 복잡도
+title: JOIN
 description:
 ---
 

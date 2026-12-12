@@ -1,5 +1,5 @@
 ---
-title: Git
+title: 트리와 이진 탐색 트리
 description:
 ---
 

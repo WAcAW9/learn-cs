@@ -1,5 +1,5 @@
 ---
-title: 힙
+title: 리눅스 기본 명령어
 description:
 ---
 

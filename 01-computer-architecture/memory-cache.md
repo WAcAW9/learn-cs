@@ -1,5 +1,5 @@
 ---
-title: 메모리와 가상 메모리
+title: 메모리 계층과 캐시
 description:
 ---
 

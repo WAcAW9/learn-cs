@@ -1,12 +1,12 @@
 # CS 기초 노트
 
-자료구조, 알고리즘, 운영체제, 네트워크, 데이터베이스까지 개발자가 알아야 할 CS 기초를 개념 하나씩 핵심만 정리하는 노트예요.
+컴퓨터 구조부터 자료구조, 알고리즘, 운영체제, 네트워크, 데이터베이스까지 개발자가 알아야 할 CS 기초를 개념 하나씩 핵심만 정리하는 노트예요.
 
 사이트: https://wacaw9.github.io/learn-cs/
 
 ## 새 페이지 채우기
 
-1. 정리할 페이지 파일(예: `01-data-structures/array-list.md`)을 열고, `_templates/page-template.md`의 틀을 복사해 붙여 채워요.
+1. 정리할 페이지 파일(예: `01-computer-architecture/components.md`)을 열고, `_templates/page-template.md`의 틀을 복사해 붙여 채워요.
 2. 맨 위 `description`, `updated`, `tags`도 채워요.
 3. 다 썼으면 `_data/nav.yml`에서 그 페이지의 `badge: "wip"`를 지우거나 `"new"`로 바꿔요.
 4. 커밋 → 푸시하면 1~2분 뒤 사이트에 반영돼요.
@@ -25,13 +25,15 @@ learn-cs/
 ├── _templates/        ← 새 페이지 틀 (사이트에는 안 올라감)
 ├── index.md           ← 첫 페이지 (전체 목차)
 ├── 00-start/           ← 00-시작하기
-├── 01-data-structures/ ← 01-자료구조
-├── 02-algorithms/      ← 02-알고리즘
-├── 03-os/              ← 03-운영체제
-├── 04-network/         ← 04-네트워크
-├── 05-database/        ← 05-데이터베이스
-├── 06-architecture/    ← 06-컴퓨터구조
-├── 07-software/        ← 07-소프트웨어-설계
+├── 01-computer-architecture/ ← 01-컴퓨터-구조
+├── 02-data-structures/ ← 02-자료구조
+├── 03-algorithms/      ← 03-알고리즘
+├── 04-os/              ← 04-운영체제
+├── 05-network/         ← 05-네트워크
+├── 06-database/        ← 06-데이터베이스
+├── 07-software-design/ ← 07-소프트웨어-설계
+├── 08-dev-basics/      ← 08-개발-실무-기초
+├── appendix/           ← 부록
 ├── _layouts/, _includes/, assets/   ← 디자인 (거의 안 건드려도 됨)
 └── search.json        ← 검색용 (자동 생성)
 ```

@@ -1,5 +1,5 @@
 ---
-title: CPU와 메모리
+title: 트랜잭션과 ACID
 description:
 ---
 

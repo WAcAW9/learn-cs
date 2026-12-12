@@ -1,5 +1,5 @@
 ---
-title: 캐시
+title: 동기화 (뮤텍스 · 세마포어)
 description:
 ---
 
