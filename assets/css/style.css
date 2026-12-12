@@ -424,3 +424,6 @@ h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus { opac
 
 /* 그림(텍스트) 코드 블록: 줄 간격을 줄여 박스 선이 이어져 보이게 */
 .doc-body .language-text pre, .doc-body .language-plaintext pre { line-height: 1.45; }
+
+/* <pre> 안의 <code>가 브라우저 기본 monospace를 쓰지 않도록 상속 */
+.doc-body pre code { font-family: inherit; font-size: inherit; line-height: inherit; }
