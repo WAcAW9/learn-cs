@@ -24,9 +24,9 @@ https://www.example.com/products?id=7
 
 ### ① URL 해석
 
-- 검색어인지 URL인지 판단
-- 스킴(`https`) → 기본 포트 443
-- HSTS 목록에 있는 도메인이면 `http`를 자동으로 `https`로
+- 검색어인지 URL인지 판단한다.
+- 스킴(`https`)을 보고 기본 포트 443을 정한다.
+- HSTS 목록에 있는 도메인이면 `http`를 자동으로 `https`로 바꾼다.
 
 ### ② 캐시 확인
 
@@ -34,17 +34,17 @@ https://www.example.com/products?id=7
 
 ### ③ DNS 조회
 
-`www.example.com` → IP 주소. 브라우저 캐시 → OS 캐시 → 리졸버 → 루트 → TLD → 권한 네임서버 순. → [DNS](../dns/)
+`www.example.com`을 IP 주소로 바꾼다. 브라우저 캐시 → OS 캐시 → 리졸버 → 루트 → TLD → 권한 네임서버 순으로 조회한다. → [DNS](../dns/)
 
 ### ④ TCP 연결
 
-서버 IP의 443 포트로 3-way 핸드셰이크(SYN → SYN-ACK → ACK). 패킷은 공유기(NAT) → 통신사 → 여러 라우터를 거쳐 간다. → [TCP와 UDP](../tcp-udp/), [IP](../ip-subnet/)
+서버 IP의 443 포트로 3-way 핸드셰이크(SYN → SYN-ACK → ACK)를 맺는다. 패킷은 공유기(NAT) → 통신사 → 여러 라우터를 거쳐 간다. → [TCP와 UDP](../tcp-udp/), [IP](../ip-subnet/)
 
-(HTTP/3라면 TCP 대신 QUIC(UDP)로 ④⑤를 한 번에)
+(HTTP/3라면 TCP 대신 QUIC(UDP)로 ④⑤를 한 번에 처리한다.)
 
 ### ⑤ TLS 핸드셰이크
 
-암호 방식 협상, 서버 인증서 검증(도메인 일치, CA 서명, 기간), 대칭키 생성. → [HTTPS와 TLS](../https-tls/)
+암호 방식을 협상하고, 서버 인증서(도메인 일치, CA 서명, 기간)를 검증한 뒤 대칭키를 만든다. → [HTTPS와 TLS](../https-tls/)
 
 ### ⑥ HTTP 요청
 
@@ -70,7 +70,7 @@ Cache-Control: max-age=60
 > [!NOTE]
 > 대형 서비스는 CDN이 사용자와 가까운 곳에서 이미지, JS, CSS를 대신 응답한다. DNS가 가까운 CDN 서버의 IP를 알려주는 방식이 흔하다.
 
-### ⑧ 렌더링 (브라우저)
+### ⑧ 렌더링(브라우저)
 
 ```text
 HTML 파싱 → DOM 트리

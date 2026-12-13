@@ -15,7 +15,7 @@ ACID의 I(격리성)를 완벽하게 지키면 트랜잭션을 한 줄로 세워
 
 ### 1. 더티 리드 (Dirty Read)
 
-아직 COMMIT 안 된 값을 읽음.
+아직 COMMIT 안 된 값을 읽는다.
 
 ```text
 T1: UPDATE 잔액 = 0 (아직 커밋 안 함)
@@ -26,7 +26,7 @@ T1: ROLLBACK (잔액은 원래 10만원)
 
 ### 2. 반복 불가능한 읽기 (Non-Repeatable Read)
 
-같은 트랜잭션에서 같은 행을 두 번 읽었는데 값이 다름.
+같은 트랜잭션에서 같은 행을 두 번 읽었는데 값이 다르다.
 
 ```text
 T1: SELECT 가격 → 1000
@@ -36,7 +36,7 @@ T1: SELECT 가격 → 1200   ← 이상! (같은 트랜잭션인데 달라짐)
 
 ### 3. 팬텀 리드 (Phantom Read)
 
-같은 조건으로 두 번 조회했는데 없던 행이 생기거나 사라짐.
+같은 조건으로 두 번 조회했는데 없던 행이 생기거나 사라진다.
 
 ```text
 T1: SELECT COUNT(*) WHERE 나이 > 20 → 5
@@ -56,8 +56,8 @@ T1: SELECT COUNT(*) WHERE 나이 > 20 → 6   ← 이상! (유령 행)
 > [!NOTE]
 > 기본값은 DB마다 다르다.
 > - PostgreSQL, Oracle, SQL Server: READ COMMITTED
-> - MySQL(InnoDB): REPEATABLE READ (자체 방식으로 팬텀도 상당 부분 막음)
-> - SQLite: 쓰기를 한 번에 하나만 허용해서 사실상 SERIALIZABLE에 가까움
+> - MySQL(InnoDB): REPEATABLE READ(자체 방식으로 팬텀도 상당 부분 막는다).
+> - SQLite: 쓰기를 한 번에 하나만 허용해서 사실상 SERIALIZABLE에 가깝다.
 
 ## MVCC: 읽기가 쓰기를 막지 않게
 

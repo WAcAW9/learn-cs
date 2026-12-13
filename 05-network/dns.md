@@ -23,7 +23,7 @@ DNS(Domain Name System)는 `api.example.com` 같은 이름을 `203.0.113.10` 같
     api   naver              ← 2차, 3차 도메인
 ```
 
-`api.example.com.` 은 오른쪽에서 왼쪽으로 읽는다: 루트 → com → example → api.
+`api.example.com.`은 오른쪽에서 왼쪽으로 읽는다: 루트 → com → example → api.
 
 ## 조회 과정
 

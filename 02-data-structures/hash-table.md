@@ -43,14 +43,14 @@ posts.filter { it.authorId !in bannedSet }           // ✓ 글마다 한 번에
 > [!TIP]
 > "이 값이 있나?"를 반복해서 확인한다면 `List` 대신 `Set`, 키로 찾는다면 `Map`을 쓰자. 코드 한 줄로 수백 배 빨라질 수 있다.
 
-## 충돌 (Collision)
+## 충돌(Collision)
 
 서로 다른 키가 같은 버킷에 배정되는 경우다. 버킷 수가 유한하니 반드시 생긴다.
 
 | 해결 방법 | 방식 |
 |---|---|
-| **체이닝 (Chaining)** | 버킷마다 리스트를 두고 같이 담기 (Java `HashMap`, 길어지면 트리로 바꿈) |
-| **개방 주소법 (Open Addressing)** | 비어 있는 다음 칸을 찾아 넣기 |
+| **체이닝(Chaining)** | 버킷마다 리스트를 두고 같이 담기(Java `HashMap`, 길어지면 트리로 바꿈) |
+| **개방 주소법(Open Addressing)** | 비어 있는 다음 칸을 찾아 넣기 |
 
 충돌이 많으면 한 버킷을 순서대로 뒤져야 해서 최악 O(n)이 된다. 그래서:
 
@@ -62,7 +62,7 @@ posts.filter { it.authorId !in bannedSet }           // ✓ 글마다 한 번에
 해시 테이블에 내가 만든 객체를 키로 넣을 때 꼭 지켜야 한다.
 
 > [!IMPORTANT]
-> - `a == b`(equals)이면 반드시 `a.hashCode() == b.hashCode()`.
+> - `a == b`(equals)이면 반드시 `a.hashCode() == b.hashCode()`여야 한다.
 > - 해시값이 같다고 equals가 true일 필요는 없다(충돌).
 >
 > 이걸 어기면 "넣었는데 못 찾는" 버그가 생긴다.
@@ -89,9 +89,9 @@ println(P(1, 2) in hashSetOf(P(1, 2)))           // true ✓
 
 ## 다른 곳의 해시
 
-- 비밀번호 저장: 원문 대신 해시값 저장 (bcrypt, Argon2 같은 느린 해시 + salt)
-- 파일 무결성 확인: SHA-256 체크섬
-- Git 커밋 ID: 내용의 해시
+- 비밀번호 저장: 원문 대신 해시값을 저장한다(bcrypt, Argon2 같은 느린 해시 + salt).
+- 파일 무결성 확인: SHA-256 체크섬을 쓴다.
+- Git 커밋 ID: 내용의 해시다.
 
 같은 "해시" 개념이지만 보안용 해시는 되돌리기 어렵게 설계된 다른 종류다.
 

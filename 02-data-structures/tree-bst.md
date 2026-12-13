@@ -23,18 +23,18 @@ tags: [cs, 자료구조, 트리]
 |---|---|
 | 루트 | 맨 위 노드 |
 | 리프 | 자식이 없는 노드 |
-| 높이 (height) | 루트에서 가장 먼 리프까지의 단계 수 |
+| 높이(height) | 루트에서 가장 먼 리프까지의 단계 수 |
 | 서브트리 | 어떤 노드 아래의 작은 트리 |
 | 이진 트리 | 자식이 최대 2개 |
 
 ## 우리 주변의 트리
 
-- 폴더 구조 (파일 시스템)
+- 폴더 구조(파일 시스템)
 - UI 트리: Compose의 Composition, Flutter의 Widget/Element 트리, HTML DOM
 - JSON, XML 문서
 - 회사 조직도, 댓글과 대댓글
 
-## 순회 (Traversal)
+## 순회(Traversal)
 
 ```kotlin
 class TreeNode(val value: Int, var left: TreeNode? = null, var right: TreeNode? = null)
@@ -46,12 +46,12 @@ fun postorder(n: TreeNode?) { n ?: return; postorder(n.left); postorder(n.right)
 
 | 순회 | 순서 | 위 트리 결과 | 쓰임 |
 |---|---|---|---|
-| 전위 (pre) | 나 → 왼 → 오 | 8 3 1 6 4 7 10 14 | 트리 복사, 구조 출력 |
-| **중위 (in)** | 왼 → 나 → 오 | 1 3 4 6 7 8 10 14 | BST를 정렬 순서로 |
-| 후위 (post) | 왼 → 오 → 나 | 1 4 7 6 3 14 10 8 | 폴더 크기 계산, 삭제 |
+| 전위(pre) | 나 → 왼 → 오 | 8 3 1 6 4 7 10 14 | 트리 복사, 구조 출력 |
+| **중위(in)** | 왼 → 나 → 오 | 1 3 4 6 7 8 10 14 | BST를 정렬 순서로 |
+| 후위(post) | 왼 → 오 → 나 | 1 4 7 6 3 14 10 8 | 폴더 크기 계산, 삭제 |
 | 레벨 순서 | 위층부터 | 8 3 10 1 6 14 4 7 | [BFS](../../03-algorithms/dfs-bfs/) |
 
-## 이진 탐색 트리 (BST)
+## 이진 탐색 트리(BST)
 
 규칙: 왼쪽 서브트리 < 나 < 오른쪽 서브트리
 
@@ -105,7 +105,7 @@ fun insert(node: TreeNode?, value: Int): TreeNode {
 | **B-Tree / B+Tree** | 노드 하나에 여러 키, 높이가 아주 낮음 | 데이터베이스 인덱스, 파일 시스템 |
 
 > [!NOTE]
-> DB는 디스크에서 데이터를 읽으니 읽는 횟수(높이)를 줄이는 게 핵심이다. B+Tree는 노드 하나에 수백 개의 키를 담아서, 수백만 행도 3~4번만에 찾는다. → [인덱스](../../06-database/db-index/)
+> DB는 디스크에서 데이터를 읽으니 읽는 횟수(높이)를 줄이는 게 핵심이다. B+Tree는 노드 하나에 수백 개의 키를 담아서, 수백만 행도 3~4번 만에 찾는다. → [인덱스](../../06-database/db-index/)
 
 ```kotlin
 // 정렬된 상태를 유지하는 맵이 필요할 때

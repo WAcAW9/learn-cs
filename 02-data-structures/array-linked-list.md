@@ -70,7 +70,7 @@ class SinglyLinkedList<T> {
 
 ## 비교
 
-| 연산 | 배열 (ArrayList) | 연결 리스트 |
+| 연산 | 배열(ArrayList) | 연결 리스트 |
 |---|---|---|
 | `i`번째 읽기 | O(1) | O(n) |
 | 맨 끝 추가 | O(1) (평균) | O(1) (tail 있을 때) |
@@ -88,7 +88,7 @@ class SinglyLinkedList<T> {
 |---|---|
 | 대부분의 목록, 인덱스로 접근 | 배열/ArrayList |
 | 맨 앞, 뒤에서 넣고 빼기가 잦음 | `ArrayDeque` (배열 기반 원형 큐) |
-| 중간 노드 위치를 들고 있으면서 자주 삽입, 삭제 | 연결 리스트 (예: LRU 캐시 구현) |
+| 중간 노드 위치를 들고 있으면서 자주 삽입, 삭제 | 연결 리스트(예: LRU 캐시 구현) |
 
 ```kotlin
 val list = mutableListOf(1, 2, 3)     // ArrayList

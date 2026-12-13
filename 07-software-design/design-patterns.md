@@ -30,14 +30,14 @@ object AppConfig {                 // Kotlin object = 싱글톤
 }
 ```
 
-쓰는 곳: DB, Retrofit 클라이언트, 이미지 로더 (만들기 비싸고 하나면 충분한 것)
+쓰는 곳: DB, Retrofit 클라이언트, 이미지 로더(만들기 비싸고 하나면 충분한 것)
 
 > [!WARNING]
 > 전역 싱글톤을 직접 부르면 테스트에서 바꿔 끼우기 어렵다. DI 컨테이너의 `@Singleton`처럼 "하나만 만들되 주입받는" 방식이 더 좋다.
 
 ### 팩토리 (Factory)
 
-어떤 객체를 만들지 결정하는 일을 한 곳에 모은다.
+어떤 객체를 만들지 결정하는 일을 한곳에 모은다.
 
 ```kotlin
 sealed interface Notification { fun send(msg: String) }
@@ -109,13 +109,13 @@ class ProductList(var strategy: SortStrategy) {
 }
 ```
 
-예: `Comparator`, 결제 수단 ([OCP 예제](../solid/)), Kotlin의 람다 전달 자체가 가벼운 전략 패턴이다.
+예: `Comparator`, 결제 수단([OCP 예제](../solid/)), Kotlin의 람다 전달 자체가 가벼운 전략 패턴이다.
 
 ## 구조 패턴
 
 ### 어댑터 (Adapter)
 
-모양이 맞지 않는 인터페이스를 맞춰 준다. 110V ↔ 220V 변환 플러그.
+모양이 맞지 않는 인터페이스를 맞춰 준다. 110V ↔ 220V 변환 플러그와 같다.
 
 ```kotlin
 // 서버 응답(DTO)을 앱 모델로
@@ -132,7 +132,7 @@ suspend fun Location.awaitLast(client: FusedLocationProviderClient) =
 
 ### 데코레이터 (Decorator)
 
-원래 객체를 감싸서 기능을 덧붙인다. 원래 코드는 그대로.
+원래 객체를 감싸서 기능을 덧붙인다. 원래 코드는 그대로 둔다.
 
 ```kotlin
 interface Repository { suspend fun load(): List<Item> }

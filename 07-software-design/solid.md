@@ -61,7 +61,7 @@ class Checkout(private val method: PaymentMethod) {
 ```
 
 > [!NOTE]
-> `when` 자체가 나쁜 건 아니다. Kotlin의 sealed class + when은 "종류가 정해진 경우"에 컴파일러가 빠짐없이 확인해줘서 좋다. 종류가 계속 늘어나는 곳이라면 인터페이스가 맞다.
+> `when` 자체가 나쁜 건 아니다. Kotlin의 sealed class + when은 "종류가 정해진 경우"에 컴파일러가 빠짐없이 확인해 줘서 좋다. 종류가 계속 늘어나는 곳이라면 인터페이스가 맞다.
 
 ## L - 리스코프 치환 원칙
 
@@ -124,12 +124,12 @@ class MemoViewModel(private val repo: MemoRepository) : ViewModel()
 ```
 
 > [!TIP]
-> DIP를 편하게 해주는 도구가 의존성 주입(DI)이다. Hilt(Android), get_it, Riverpod(Flutter)이 그 역할을 한다.
+> DIP를 편하게 해 주는 도구가 의존성 주입(DI)이다. Hilt(Android), get_it, Riverpod(Flutter)이 그 역할을 한다.
 
 ## 너무 지키려다 생기는 문제
 
 > [!WARNING]
-> 원칙은 도구다. 작은 앱에서 모든 클래스에 인터페이스를 만들면 오히려 코드만 는다. "이 부분이 앞으로 바뀌거나 늘어날까?", "테스트에서 바꿔 끼워야 할까?"에 "예"일 때 적용하자.
+> 원칙은 도구다. 작은 앱에서 모든 클래스에 인터페이스를 만들면 오히려 코드만 늘어난다. "이 부분이 앞으로 바뀌거나 늘어날까?", "테스트에서 바꿔 끼워야 할까?"라는 물음에 "예"라고 답할 수 있을 때 적용하자.
 
 ## 정리
 

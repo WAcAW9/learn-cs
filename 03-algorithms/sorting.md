@@ -37,7 +37,7 @@ fun insertionSort(a: IntArray) {
 > [!NOTE]
 > O(n²)이지만 데이터가 적거나 거의 정렬돼 있으면 매우 빠르다. 그래서 실제 정렬 라이브러리도 작은 구간은 삽입 정렬로 처리한다.
 
-## 병합 정렬 (Merge Sort)
+## 병합 정렬(Merge Sort)
 
 분할 정복: 반으로 나누고 → 각각 정렬하고 → 합친다.
 
@@ -67,9 +67,9 @@ fun mergeSort(list: List<Int>): List<Int> {
 }
 ```
 
-나누는 단계가 log n층, 각 층에서 합치는 데 n → O(n log n), 항상 일정하다.
+나누는 단계가 log n층이고 각 층에서 합치는 데 n만큼 걸리므로 시간 복잡도는 항상 O(n log n)이다.
 
-## 퀵 정렬 (Quick Sort)
+## 퀵 정렬(Quick Sort)
 
 기준값(pivot)을 하나 골라 작은 건 왼쪽, 큰 건 오른쪽으로 나눈 뒤 각각 다시 정렬한다.
 
@@ -87,7 +87,7 @@ fun quickSort(list: List<Int>): List<Int> {
 > [!WARNING]
 > 기준값이 계속 최솟값, 최댓값이면 한쪽으로만 나뉘어 O(n²)이 된다. 그래서 실제 구현은 기준값을 무작위나 중간값으로 고르고, 위 코드와 달리 새 리스트를 만들지 않고 제자리에서 나눈다.
 
-## 안정 정렬 (Stable Sort)
+## 안정 정렬(Stable Sort)
 
 값이 같은 원소들의 원래 순서가 유지되는 정렬이다.
 
@@ -122,7 +122,7 @@ products.sortedWith(
 
 ## 비교하지 않는 정렬
 
-값의 범위가 작을 때는 세기만으로 O(n)에 정렬할 수 있다 (계수 정렬, 기수 정렬). 예: 0~100점 시험 점수.
+값의 범위가 작을 때는 세기만으로 O(n)에 정렬할 수 있다(계수 정렬, 기수 정렬). 예: 0~100점 시험 점수.
 
 ```kotlin
 fun countingSort(scores: IntArray): IntArray {
